@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>English Master Academy – Kuasai Bahasa Inggris dalam 3 Bulan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 950: '#040e24', 900: '#071530', 800: '#0d2150', 700: '#143275', 600: '#1a3e8f', 500: '#1e4bad' },
+            slate: { 700: '#2d4a7a', 600: '#3a5fa0' },
+            amber: { 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' },
+            orange: { 400: '#fb923c', 500: '#f97316' },
+          },
+          fontFamily: {
+            display: ['Bricolage Grotesque', 'sans-serif'],
+            body: ['DM Sans', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'float-slow': 'float 9s ease-in-out infinite',
+            'fadeUp': 'fadeUp 0.7s ease forwards',
+          },
+          keyframes: {
+            float: { '0%,100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-18px)' } },
+            fadeUp: { '0%': { opacity:'0', transform:'translateY(30px)' }, '100%': { opacity:'1', transform:'translateY(0)' } },
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    *, body { font-family: 'DM Sans', sans-serif; }
+    h1,h2,h3,h4,h5 { font-family: 'Bricolage Grotesque', sans-serif; }
+
+    .hero-bg {
+      background: linear-gradient(135deg, #040e24 0%, #0d2150 40%, #1a3e8f 70%, #143275 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg::before {
+      content:'';
+      position:absolute; inset:0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(251,191,36,0.08) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(30,75,173,0.4) 0%, transparent 50%);
+    }
+    .dot-grid {
+      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(20,50,117,0.18); }
+    .popular-glow { box-shadow: 0 0 0 3px #fbbf24, 0 20px 60px rgba(251,191,36,0.2); }
+    .btn-cta {
+      background: linear-gradient(135deg, #f59e0b, #fb923c);
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+    }
+    .btn-cta:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 10px 30px rgba(245,158,11,0.45); filter: brightness(1.07); }
+    .btn-outline-cta {
+      border: 2px solid rgba(255,255,255,0.5);
+      transition: all 0.2s;
+    }
+    .btn-outline-cta:hover { border-color: #fbbf24; color: #fbbf24; background: rgba(251,191,36,0.08); }
+    .nav-glass {
+      background: rgba(4,14,36,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .result-item { border-left: 3px solid #f59e0b; }
+    .section-pill {
+      background: linear-gradient(135deg, rgba(30,75,173,0.12), rgba(251,191,36,0.1));
+      border: 1px solid rgba(251,191,36,0.25);
+    }
+    .form-input {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-input:focus { border-color: #1e4bad; box-shadow: 0 0 0 3px rgba(30,75,173,0.1); outline: none; }
+    .gradient-text {
+      background: linear-gradient(135deg, #fbbf24, #fb923c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .mobile-menu { display: none; }
+    .mobile-menu.open { display: flex; }
+    .star { color: #fbbf24; }
+    .blob1 {
+      position:absolute; width:500px; height:500px; border-radius:50%;
+      background: radial-gradient(circle, rgba(30,75,173,0.25) 0%, transparent 70%);
+      filter: blur(60px); animation: float 8s ease-in-out infinite;
+    }
+    .blob2 {
+      position:absolute; width:360px; height:360px; border-radius:50%;
+      background: radial-gradient(circle, rgba(251,191,36,0.12) 0%, transparent 70%);
+      filter: blur(50px); animation: float 11s ease-in-out infinite reverse;
+    }
+    @media (max-width: 768px) {
+      @media (max-width: 767px) { .hero-visual { display: none; } }
+    }
+    .scroll-reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+<!-- ===== NAVBAR ===== -->
+<nav class="nav-glass fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2.5 group">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-navy-950 font-display font-800 text-lg shadow-lg">E</div>
+      <div>
+        <span class="font-display font-700 text-white text-lg leading-none block">English</span>
+        <span class="font-display font-400 text-amber-400 text-xs leading-none tracking-widest uppercase">Master Academy</span>
+      </div>
+    </a>
+
+    <!-- Desktop Nav -->
+    <div class="hidden md:flex items-center gap-7">
+      <a href="#" class="text-gray-300 hover:text-white text-sm font-medium transition-colors">Home</a>
+      <a href="#paket" class="text-gray-300 hover:text-white text-sm font-medium transition-colors">Paket Kursus</a>
+      <a href="#keunggulan" class="text-gray-300 hover:text-white text-sm font-medium transition-colors">Fasilitas</a>
+      <a href="#testimoni" class="text-gray-300 hover:text-white text-sm font-medium transition-colors">Testimoni</a>
+      <a href="#daftar" class="text-gray-300 hover:text-white text-sm font-medium transition-colors">Kontak</a>
+    </div>
+
+    <div class="hidden md:flex items-center gap-3">
+      <a href="#daftar" class="btn-cta text-navy-950 font-display font-700 text-sm px-5 py-2.5 rounded-xl shadow-md">Daftar Sekarang</a>
+    </div>
+
+    <!-- Hamburger -->
+    <button id="menu-btn" class="md:hidden text-white focus:outline-none" aria-label="Toggle menu">
+      <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+      <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="mobile-menu md:hidden flex-col px-5 pb-5 pt-1 gap-3 border-t border-white/10">
+    <a href="#" class="text-gray-200 py-2 text-sm font-medium hover:text-amber-400 transition-colors">Home</a>
+    <a href="#paket" class="text-gray-200 py-2 text-sm font-medium hover:text-amber-400 transition-colors">Paket Kursus</a>
+    <a href="#keunggulan" class="text-gray-200 py-2 text-sm font-medium hover:text-amber-400 transition-colors">Fasilitas</a>
+    <a href="#testimoni" class="text-gray-200 py-2 text-sm font-medium hover:text-amber-400 transition-colors">Testimoni</a>
+    <a href="#daftar" class="text-gray-200 py-2 text-sm font-medium hover:text-amber-400 transition-colors">Kontak</a>
+    <a href="#daftar" class="btn-cta text-navy-950 font-display font-700 text-sm px-5 py-3 rounded-xl text-center mt-1">Daftar Sekarang</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero-bg dot-grid min-h-screen flex items-center pt-24 pb-16 relative">
+  <div class="blob1 top-10 right-10"></div>
+  <div class="blob2 bottom-10 left-10"></div>
+
+  <div class="max-w-7xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center relative z-10">
+    <!-- Text -->
+    <div>
+      <div class="section-pill inline-flex items-center gap-2 rounded-full px-4 py-2 mb-6">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span class="text-amber-300 text-xs font-medium tracking-wide uppercase">Program Kursus Bahasa Inggris #1</span>
+      </div>
+
+      <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-800 text-gray-900 leading-tight mb-6">
+        Kuasai Bahasa Inggris<br>
+        <span class="gradient-text">Lebih Percaya Diri</span><br>
+        dalam 3 Bulan
+      </h1>
+
+      <p class="text-gray-300 text-base md:text-lg leading-relaxed mb-8 max-w-xl">
+        Belajar Bahasa Inggris tidak harus sulit dan membosankan. Dengan metode belajar interaktif, tutor berpengalaman, dan kelas fleksibel, Anda dapat meningkatkan kemampuan <em>speaking, listening, reading</em>, dan <em>writing</em> lebih cepat.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-9">
+        <div class="flex items-center gap-2 text-gray-200 text-sm"><span class="text-amber-400 text-base">✅</span> Pelajar, mahasiswa, karyawan & pencari kerja</div>
+        <div class="flex items-center gap-2 text-gray-200 text-sm"><span class="text-amber-400 text-base">✅</span> Kelas online maupun offline</div>
+        <div class="flex items-center gap-2 text-gray-200 text-sm"><span class="text-amber-400 text-base">✅</span> Materi terstruktur dasar hingga mahir</div>
+        <div class="flex items-center gap-2 text-gray-200 text-sm"><span class="text-amber-400 text-base">✅</span> Sertifikat resmi setelah lulus program</div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a href="#daftar" class="btn-cta text-navy-950 font-display font-700 text-base px-7 py-4 rounded-xl shadow-xl text-center">🚀 Daftar Sekarang</a>
+        <a href="#paket" class="btn-outline-cta text-white font-display font-600 text-base px-7 py-4 rounded-xl text-center">📖 Lihat Paket Kursus</a>
+      </div>
+
+      <!-- Stats -->
+      <div class="flex gap-8 mt-10 border-t border-white/10 pt-8">
+        <div>
+          <div class="font-display font-800 text-3xl text-white">2.500<span class="text-amber-400">+</span></div>
+          <div class="text-gray-400 text-xs mt-0.5">Alumni Sukses</div>
+        </div>
+        <div class="w-px bg-white/10"></div>
+        <div>
+          <div class="font-display font-800 text-3xl text-white">98<span class="text-amber-400">%</span></div>
+          <div class="text-gray-400 text-xs mt-0.5">Tingkat Kepuasan</div>
+        </div>
+        <div class="w-px bg-white/10"></div>
+        <div>
+          <div class="font-display font-800 text-3xl text-white">3<span class="text-amber-400">x</span></div>
+          <div class="text-gray-400 text-xs mt-0.5">Lebih Cepat Mahir</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual -->
+    <div class="hero-visual relative flex items-center justify-center">
+      <div class="relative">
+        <!-- Main photo -->
+        <div class="relative rounded-3xl overflow-hidden shadow-2xl" style="width:420px;height:500px;">
+          <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=840&q=80&fit=crop" 
+               alt="Suasana kelas belajar Bahasa Inggris" 
+               class="w-full h-full object-cover"
+               loading="lazy" />
+          <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(4,14,36,0.6) 0%, transparent 50%)"></div>
+          <!-- Bottom overlay badge -->
+          <div class="absolute bottom-5 left-5 right-5 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-400 flex items-center justify-center text-navy-950 font-display font-700 flex-shrink-0">🎓</div>
+            <div>
+              <div class="font-display font-700 text-white text-sm">Kelas Live Interaktif</div>
+              <div class="text-gray-300 text-xs">Dipandu tutor bersertifikat</div>
+            </div>
+          </div>
+        </div>
+        <!-- Floating badges -->
+        <div class="absolute -top-4 -right-6 bg-amber-400 text-navy-950 rounded-2xl px-4 py-2.5 font-display font-700 text-xs shadow-xl animate-float" style="animation-delay:0.5s">🏆 Tersertifikasi Resmi</div>
+        <div class="absolute -bottom-4 -left-6 bg-white/10 backdrop-blur-md border border-white/20 text-white rounded-2xl px-4 py-2.5 text-xs font-medium shadow-xl animate-float-slow">💬 Live Conversation Practice</div>
+        <!-- Small stacked photo -->
+        <div class="absolute -right-10 top-1/3 w-28 h-28 rounded-2xl overflow-hidden border-4 border-white/20 shadow-xl animate-float" style="animation-delay:1.5s">
+          <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=300&q=80&fit=crop" 
+               alt="Tutor mengajar" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KEUNGGULAN ===== -->
+<section id="keunggulan" class="py-20 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="text-center mb-14 scroll-reveal">
+      <div class="section-pill inline-flex items-center gap-2 rounded-full px-4 py-2 mb-4 bg-blue-50 border border-blue-100">
+        <span class="text-navy-600 text-xs font-medium tracking-wide uppercase">Keunggulan Kami</span>
+      </div>
+      <h2 class="font-display font-800 text-3xl md:text-4xl text-navy-900 mb-3">Mengapa Memilih <span class="gradient-text">English Master Academy?</span></h2>
+      <p class="text-gray-500 max-w-xl mx-auto text-base">Program terbaik yang dirancang untuk membantu Anda mencapai kemampuan Bahasa Inggris secara nyata dan terukur.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Card -->
+      <div class="card-hover scroll-reveal bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+        <div class="h-40 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&q=80&fit=crop" alt="Tutor profesional" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy"/>
+        </div>
+        <div class="p-7">
+          <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-2xl mb-4">🎓</div>
+          <h3 class="font-display font-700 text-navy-900 text-lg mb-2">Tutor Profesional & Berpengalaman</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Belajar langsung bersama tutor yang berpengalaman mengajar ratusan siswa dari berbagai tingkat kemampuan.</p>
+        </div>
+      </div>
+      <div class="card-hover scroll-reveal bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100" style="transition-delay:0.1s">
+        <div class="h-40 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=600&q=80&fit=crop" alt="Siswa berbicara Bahasa Inggris" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy"/>
+        </div>
+        <div class="p-7">
+          <div class="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center text-2xl mb-4">🗣</div>
+          <h3 class="font-display font-700 text-navy-900 text-lg mb-2">Fokus pada Kemampuan Berbicara</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Metode pembelajaran dirancang untuk meningkatkan kepercayaan diri Anda saat berbicara dalam situasi nyata.</p>
+        </div>
+      </div>
+      <div class="card-hover scroll-reveal bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100" style="transition-delay:0.2s">
+        <div class="h-40 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80&fit=crop" alt="Jadwal fleksibel belajar online" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy"/>
+        </div>
+        <div class="p-7">
+          <div class="w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center text-2xl mb-4">⏰</div>
+          <h3 class="font-display font-700 text-navy-900 text-lg mb-2">Jadwal Fleksibel</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Pilih jadwal belajar yang sesuai dengan aktivitas sekolah, kuliah, maupun pekerjaan Anda sehari-hari.</p>
+        </div>
+      </div>
+      <div class="card-hover scroll-reveal bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100" style="transition-delay:0.3s">
+        <div class="h-40 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&q=80&fit=crop" alt="Materi pembelajaran lengkap" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy"/>
+        </div>
+        <div class="p-7">
+          <div class="w-12 h-12 rounded-xl bg-purple-50 flex items-center justify-center text-2xl mb-4">📚</div>
+          <h3 class="font-display font-700 text-navy-900 text-lg mb-2">Materi Lengkap dan Terstruktur</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Mulai dari grammar, vocabulary, pronunciation, hingga conversation practice dalam satu program terpadu.</p>
+        </div>
+      </div>
+      <div class="card-hover scroll-reveal bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100" style="transition-delay:0.4s">
+        <div class="h-40 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=600&q=80&fit=crop" alt="Belajar online dari rumah" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy"/>
+        </div>
+        <div class="p-7">
+          <div class="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center text-2xl mb-4">💻</div>
+          <h3 class="font-display font-700 text-navy-900 text-lg mb-2">Belajar Online atau Offline</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Nikmati kenyamanan belajar dari rumah atau datang langsung ke kelas sesuai preferensi Anda.</p>
+        </div>
+      </div>
+      <div class="card-hover scroll-reveal bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100" style="transition-delay:0.5s">
+        <div class="h-40 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1567168544813-cc03465b4fa8?w=600&q=80&fit=crop" alt="Sertifikat resmi Bahasa Inggris" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy"/>
+        </div>
+        <div class="p-7">
+          <div class="w-12 h-12 rounded-xl bg-yellow-50 flex items-center justify-center text-2xl mb-4">🏆</div>
+          <h3 class="font-display font-700 text-navy-900 text-lg mb-2">Sertifikat Resmi</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Dapatkan sertifikat yang dapat digunakan untuk melengkapi portofolio akademik maupun profesional Anda.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HASIL ===== -->
+<section class="py-20 bg-navy-900" style="background: linear-gradient(135deg,#040e24,#0d2150);">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="grid md:grid-cols-2 gap-14 items-center">
+      <div class="scroll-reveal">
+        <div class="section-pill inline-flex items-center gap-2 rounded-full px-4 py-2 mb-5">
+          <span class="text-amber-300 text-xs font-medium tracking-wide uppercase">Hasil Nyata</span>
+        </div>
+        <h2 class="font-display font-800 text-3xl md:text-4xl text-white mb-6">Setelah Mengikuti Kursus Ini, Anda Akan Mampu:</h2>
+        <div class="space-y-4">
+          <div class="result-item pl-4 py-1 scroll-reveal">
+            <p class="text-gray-200 text-base">✓ Berkomunikasi dalam Bahasa Inggris dengan lebih percaya diri</p>
+          </div>
+          <div class="result-item pl-4 py-1 scroll-reveal" style="transition-delay:0.1s">
+            <p class="text-gray-200 text-base">✓ Memahami percakapan sehari-hari dan profesional</p>
+          </div>
+          <div class="result-item pl-4 py-1 scroll-reveal" style="transition-delay:0.2s">
+            <p class="text-gray-200 text-base">✓ Menulis email dan dokumen sederhana dalam Bahasa Inggris</p>
+          </div>
+          <div class="result-item pl-4 py-1 scroll-reveal" style="transition-delay:0.3s">
+            <p class="text-gray-200 text-base">✓ Menghadapi wawancara kerja dengan lebih siap</p>
+          </div>
+          <div class="result-item pl-4 py-1 scroll-reveal" style="transition-delay:0.4s">
+            <p class="text-gray-200 text-base">✓ Meningkatkan peluang akademik dan karier</p>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-reveal relative">
+        <!-- Main classroom photo -->
+        <div class="rounded-3xl overflow-hidden shadow-2xl h-80 md:h-96">
+          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&q=80&fit=crop" 
+               alt="Suasana kelas Bahasa Inggris English Master Academy"
+               class="w-full h-full object-cover" loading="lazy"/>
+          <div class="absolute inset-0 rounded-3xl" style="background: linear-gradient(to top, rgba(4,14,36,0.55) 0%, transparent 60%)"></div>
+        </div>
+        <!-- Overlay stat card -->
+        <div class="absolute bottom-5 left-5 right-5 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex gap-4">
+          <div class="text-center flex-1 border-r border-white/20">
+            <div class="font-display font-800 text-white text-2xl">2.500<span class="text-amber-400">+</span></div>
+            <div class="text-gray-300 text-xs">Alumni Sukses</div>
+          </div>
+          <div class="text-center flex-1 border-r border-white/20">
+            <div class="font-display font-800 text-white text-2xl">98<span class="text-amber-400">%</span></div>
+            <div class="text-gray-300 text-xs">Kepuasan Siswa</div>
+          </div>
+          <div class="text-center flex-1">
+            <div class="font-display font-800 text-white text-2xl">3<span class="text-amber-400">mo</span></div>
+            <div class="text-gray-300 text-xs">Cepat Mahir</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAKET KURSUS ===== -->
+<section id="paket" class="py-20 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="text-center mb-14 scroll-reveal">
+      <div class="section-pill inline-flex items-center gap-2 rounded-full px-4 py-2 mb-4 bg-blue-50 border border-blue-100">
+        <span class="text-navy-600 text-xs font-medium tracking-wide uppercase">Harga Paket</span>
+      </div>
+      <h2 class="font-display font-800 text-3xl md:text-4xl text-navy-900 mb-3">Pilih Paket yang Sesuai dengan <span class="gradient-text">Tujuan Anda</span></h2>
+      <p class="text-gray-500 max-w-xl mx-auto text-base">Tersedia tiga pilihan paket kursus yang dapat disesuaikan dengan kebutuhan dan anggaran Anda.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-7 items-start">
+
+      <!-- Pemula -->
+      <div class="card-hover scroll-reveal bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+        <div class="mb-5">
+          <h3 class="font-display font-700 text-navy-900 text-xl mb-1">Paket Pemula</h3>
+          <p class="text-gray-500 text-sm">Cocok untuk Anda yang baru mulai belajar.</p>
+        </div>
+        <div class="mb-6">
+          <span class="font-display font-800 text-4xl text-navy-900">Rp499<span class="text-xl font-600">.000</span></span>
+          <span class="text-gray-400 text-sm">/bulan</span>
+        </div>
+        <ul class="space-y-3 mb-8">
+          <li class="flex items-center gap-3 text-sm text-gray-600"><span class="w-5 h-5 rounded-full bg-blue-50 flex items-center justify-center text-navy-600 text-xs flex-shrink-0">✓</span> 8 sesi per bulan</li>
+          <li class="flex items-center gap-3 text-sm text-gray-600"><span class="w-5 h-5 rounded-full bg-blue-50 flex items-center justify-center text-navy-600 text-xs flex-shrink-0">✓</span> Materi dasar Bahasa Inggris</li>
+          <li class="flex items-center gap-3 text-sm text-gray-600"><span class="w-5 h-5 rounded-full bg-blue-50 flex items-center justify-center text-navy-600 text-xs flex-shrink-0">✓</span> Grup diskusi siswa</li>
+          <li class="flex items-center gap-3 text-sm text-gray-600"><span class="w-5 h-5 rounded-full bg-blue-50 flex items-center justify-center text-navy-600 text-xs flex-shrink-0">✓</span> Modul pembelajaran digital</li>
+          <li class="flex items-center gap-3 text-sm text-gray-600"><span class="w-5 h-5 rounded-full bg-blue-50 flex items-center justify-center text-navy-600 text-xs flex-shrink-0">✓</span> Sertifikat penyelesaian</li>
+        </ul>
+        <a href="#daftar" class="block text-center border-2 border-navy-600 text-navy-700 font-display font-700 rounded-xl py-3 hover:bg-navy-600 hover:text-white transition-all">Pilih Paket</a>
+      </div>
+
+      <!-- Intensif – POPULAR -->
+      <div class="card-hover scroll-reveal popular-glow bg-gradient-to-b from-navy-800 to-navy-950 rounded-2xl p-8 border border-amber-400/30 relative" style="transition-delay:0.1s; background: linear-gradient(160deg,#0d2150,#040e24);">
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-400 to-orange-500 text-navy-950 text-xs font-display font-700 px-4 py-1.5 rounded-full shadow-lg tracking-wide uppercase">⭐ Paling Populer</div>
+        <div class="mb-5 mt-2">
+          <h3 class="font-display font-700 text-white text-xl mb-1">Paket Intensif</h3>
+          <p class="text-gray-400 text-sm">Pilihan terbaik untuk peningkatan lebih cepat.</p>
+        </div>
+        <div class="mb-6">
+          <span class="font-display font-800 text-4xl text-white">Rp899<span class="text-xl font-600">.000</span></span>
+          <span class="text-gray-400 text-sm">/bulan</span>
+        </div>
+        <ul class="space-y-3 mb-8">
+          <li class="flex items-center gap-3 text-sm text-gray-300"><span class="w-5 h-5 rounded-full bg-amber-400/20 flex items-center justify-center text-amber-300 text-xs flex-shrink-0">✓</span> 16 sesi per bulan</li>
+          <li class="flex items-center gap-3 text-sm text-gray-300"><span class="w-5 h-5 rounded-full bg-amber-400/20 flex items-center justify-center text-amber-300 text-xs flex-shrink-0">✓</span> Fokus speaking & conversation</li>
+          <li class="flex items-center gap-3 text-sm text-gray-300"><span class="w-5 h-5 rounded-full bg-amber-400/20 flex items-center justify-center text-amber-300 text-xs flex-shrink-0">✓</span> Konsultasi tutor</li>
+          <li class="flex items-center gap-3 text-sm text-gray-300"><span class="w-5 h-5 rounded-full bg-amber-400/20 flex items-center justify-center text-amber-300 text-xs flex-shrink-0">✓</span> Simulasi praktik komunikasi</li>
+          <li class="flex items-center gap-3 text-sm text-gray-300"><span class="w-5 h-5 rounded-full bg-amber-400/20 flex items-center justify-center text-amber-300 text-xs flex-shrink-0">✓</span> Sertifikat resmi</li>
+        </ul>
+        <a href="#daftar" class="btn-cta block text-center text-navy-950 font-display font-700 rounded-xl py-3 shadow-lg">Pilih Paket</a>
+      </div>
+
+      <!-- Profesional -->
+      <div class="card-hover scroll-reveal bg-white rounded-2xl p-8 border border-gray-100 shadow-sm" style="transition-delay:0.2s">
+        <div class="mb-5">
+          <h3 class="font-display font-700 text-navy-900 text-xl mb-1">Paket Profesional & Bisnis</h3>
+          <p class="text-gray-500 text-sm">Dirancang untuk kebutuhan akademik dan dunia kerja.</p>
+        </div>
+        <div class="mb-6">
+          <span class="font-display font-800 text-4xl text-navy-900">Rp1.499<span class="text-xl font-600">.000</span></span>
+          <span class="text-gray-400 text-sm">/bulan</span>
+        </div>
+        <ul class="space-y-3 mb-8">
+          <li class="flex items-center gap-3 text-sm text-gray-600"><span class="w-5 h-5 rounded-full bg-blue-50 flex items-center justify-center text-navy-600 text-xs flex-shrink-0">✓</span> 20 sesi per bulan</li>
+          <li class="flex items-center gap-3 text-sm text-gray-600"><span class="w-5 h-5 rounded-full bg-blue-50 flex items-center justify-center text-navy-600 text-xs flex-shrink-0">✓</span> Business English</li>
+          <li class="flex items-center gap-3 text-sm text-gray-600"><span class="w-5 h-5 rounded-full bg-blue-50 flex items-center justify-center text-navy-600 text-xs flex-shrink-0">✓</span> Interview preparation</li>
+          <li class="flex items-center gap-3 text-sm text-gray-600"><span class="w-5 h-5 rounded-full bg-blue-50 flex items-center justify-center text-navy-600 text-xs flex-shrink-0">✓</span> Public speaking practice</li>
+          <li class="flex items-center gap-3 text-sm text-gray-600"><span class="w-5 h-5 rounded-full bg-blue-50 flex items-center justify-center text-navy-600 text-xs flex-shrink-0">✓</span> Sertifikat premium</li>
+          <li class="flex items-center gap-3 text-sm text-gray-600"><span class="w-5 h-5 rounded-full bg-blue-50 flex items-center justify-center text-navy-600 text-xs flex-shrink-0">✓</span> Pendampingan mentor</li>
+        </ul>
+        <a href="#daftar" class="block text-center border-2 border-navy-600 text-navy-700 font-display font-700 rounded-xl py-3 hover:bg-navy-600 hover:text-white transition-all">Pilih Paket</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONI ===== -->
+<section id="testimoni" class="py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center mb-14 scroll-reveal">
+      <div class="section-pill inline-flex items-center gap-2 rounded-full px-4 py-2 mb-4 bg-blue-50 border border-blue-100">
+        <span class="text-navy-600 text-xs font-medium tracking-wide uppercase">Testimoni Alumni</span>
+      </div>
+      <h2 class="font-display font-800 text-3xl md:text-4xl text-navy-900 mb-3">Apa Kata <span class="gradient-text">Alumni Kami?</span></h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="card-hover scroll-reveal bg-gray-50 rounded-2xl p-7 border border-gray-100">
+        <div class="flex gap-0.5 mb-4"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="text-gray-600 text-sm leading-relaxed mb-6 italic">"Dalam 2 bulan kemampuan speaking saya meningkat pesat. Sekarang lebih percaya diri saat presentasi di kampus."</p>
+        <div class="flex items-center gap-3">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=80&h=80&q=80&fit=crop&crop=face" alt="Amanda" class="w-11 h-11 rounded-full object-cover ring-2 ring-amber-300" loading="lazy"/>
+          <div>
+            <div class="font-display font-600 text-navy-900 text-sm">Amanda</div>
+            <div class="text-gray-400 text-xs">Mahasiswa</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-hover scroll-reveal bg-gray-50 rounded-2xl p-7 border border-gray-100" style="transition-delay:0.1s">
+        <div class="flex gap-0.5 mb-4"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="text-gray-600 text-sm leading-relaxed mb-6 italic">"Sangat membantu untuk persiapan interview kerja. Materinya praktis dan mudah dipahami. Highly recommended!"</p>
+        <div class="flex items-center gap-3">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&q=80&fit=crop&crop=face" alt="Rizky" class="w-11 h-11 rounded-full object-cover ring-2 ring-amber-300" loading="lazy"/>
+          <div>
+            <div class="font-display font-600 text-navy-900 text-sm">Rizky</div>
+            <div class="text-gray-400 text-xs">Fresh Graduate</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-hover scroll-reveal bg-gray-50 rounded-2xl p-7 border border-gray-100" style="transition-delay:0.2s">
+        <div class="flex gap-0.5 mb-4"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="text-gray-600 text-sm leading-relaxed mb-6 italic">"Tutornya ramah dan jadwalnya fleksibel. Cocok untuk pekerja seperti saya yang waktunya terbatas."</p>
+        <div class="flex items-center gap-3">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&q=80&fit=crop&crop=face" alt="Dimas" class="w-11 h-11 rounded-full object-cover ring-2 ring-amber-300" loading="lazy"/>
+          <div>
+            <div class="font-display font-600 text-navy-900 text-sm">Dimas</div>
+            <div class="text-gray-400 text-xs">Karyawan Swasta</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Photo Gallery Strip -->
+    <div class="mt-14 scroll-reveal">
+      <p class="text-center text-gray-400 text-sm mb-6 tracking-wide uppercase font-medium">Suasana Kelas English Master Academy</p>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+        <div class="rounded-2xl overflow-hidden h-44 group">
+          <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=500&q=80&fit=crop" alt="Kelas Bahasa Inggris" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy"/>
+        </div>
+        <div class="rounded-2xl overflow-hidden h-44 group">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=500&q=80&fit=crop" alt="Diskusi kelas" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy"/>
+        </div>
+        <div class="rounded-2xl overflow-hidden h-44 group">
+          <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=500&q=80&fit=crop" alt="Belajar bersama" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy"/>
+        </div>
+        <div class="rounded-2xl overflow-hidden h-44 group">
+          <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=500&q=80&fit=crop" alt="Online class" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy"/>
+        </div>
+        <div class="rounded-2xl overflow-hidden h-44 group">
+          <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=500&q=80&fit=crop" alt="Kelas kelompok Bahasa Inggris" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy"/>
+        </div>
+        <div class="rounded-2xl overflow-hidden h-44 group">
+          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500&q=80&fit=crop" alt="Presentasi di kelas" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FORMULIR PENDAFTARAN ===== -->
+<section id="daftar" class="py-20" style="background: linear-gradient(135deg,#040e24 0%,#0d2150 60%,#143275 100%);">
+  <div class="max-w-3xl mx-auto px-5">
+    <div class="text-center mb-10 scroll-reveal">
+      <div class="section-pill inline-flex items-center gap-2 rounded-full px-4 py-2 mb-4">
+        <span class="text-amber-300 text-xs font-medium tracking-wide uppercase">Formulir Pendaftaran</span>
+      </div>
+      <h2 class="font-display font-800 text-3xl md:text-4xl text-white mb-3">Daftar Sekarang dan Mulai<br><span class="gradient-text">Perjalanan Belajar Anda</span></h2>
+      <p class="text-gray-400 text-sm max-w-md mx-auto">Isi formulir berikut untuk mendapatkan <strong class="text-white">konsultasi gratis</strong> dan informasi lengkap mengenai program kursus.</p>
+    </div>
+
+    <div class="bg-white rounded-3xl p-8 md:p-10 shadow-2xl scroll-reveal">
+      <!-- Bonus Banner -->
+      <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-xl p-4 mb-8 flex items-start gap-3">
+        <span class="text-2xl">🎁</span>
+        <div>
+          <div class="font-display font-700 text-navy-900 text-sm">Bonus Pendaftaran Hari Ini!</div>
+          <div class="text-gray-600 text-xs mt-0.5">Gratis Placement Test + E-Book Bahasa Inggris Praktis <span class="line-through text-gray-400">Rp199.000</span> <span class="text-orange-600 font-600">GRATIS</span></div>
+        </div>
+      </div>
+
+      <div id="form-success" class="hidden text-center py-10">
+        <div class="text-5xl mb-4">🎉</div>
+        <h3 class="font-display font-700 text-navy-900 text-2xl mb-2">Pendaftaran Berhasil!</h3>
+        <p class="text-gray-500 text-sm">Tim kami akan menghubungi Anda melalui WhatsApp dalam 1×24 jam. Terima kasih!</p>
+      </div>
+
+      <form id="reg-form" class="space-y-5" novalidate>
+        <div>
+          <label class="block font-display font-600 text-navy-900 text-sm mb-1.5">Nama Lengkap <span class="text-orange-500">*</span></label>
+          <input type="text" id="nama" placeholder="Masukkan nama lengkap Anda" class="form-input w-full rounded-xl px-4 py-3 text-sm" required />
+          <p class="err-msg hidden text-xs text-red-500 mt-1">Nama lengkap wajib diisi.</p>
+        </div>
+        <div>
+          <label class="block font-display font-600 text-navy-900 text-sm mb-1.5">Email <span class="text-orange-500">*</span></label>
+          <input type="email" id="email" placeholder="contoh@email.com" class="form-input w-full rounded-xl px-4 py-3 text-sm" required />
+          <p class="err-msg hidden text-xs text-red-500 mt-1">Email wajib diisi dengan format yang benar.</p>
+        </div>
+        <div>
+          <label class="block font-display font-600 text-navy-900 text-sm mb-1.5">Nomor WhatsApp <span class="text-orange-500">*</span></label>
+          <input type="tel" id="wa" placeholder="08xx-xxxx-xxxx" class="form-input w-full rounded-xl px-4 py-3 text-sm" required />
+          <p class="err-msg hidden text-xs text-red-500 mt-1">Nomor WhatsApp wajib diisi.</p>
+        </div>
+        <div>
+          <label class="block font-display font-600 text-navy-900 text-sm mb-1.5">Pilihan Paket <span class="text-orange-500">*</span></label>
+          <select id="paket" class="form-input w-full rounded-xl px-4 py-3 text-sm text-gray-700" required>
+            <option value="">-- Pilih Paket --</option>
+            <option value="pemula">Paket Pemula – Rp499.000/bulan</option>
+            <option value="intensif">Paket Intensif – Rp899.000/bulan</option>
+            <option value="profesional">Paket Profesional & Bisnis – Rp1.499.000/bulan</option>
+          </select>
+          <p class="err-msg hidden text-xs text-red-500 mt-1">Pilih paket terlebih dahulu.</p>
+        </div>
+        <div>
+          <label class="block font-display font-600 text-navy-900 text-sm mb-1.5">Tujuan Belajar</label>
+          <textarea id="tujuan" rows="3" placeholder="Contoh: Persiapan kerja, persiapan kuliah, meningkatkan kemampuan speaking, persiapan TOEFL/IELTS..." class="form-input w-full rounded-xl px-4 py-3 text-sm resize-none"></textarea>
+        </div>
+        <div class="flex items-start gap-3">
+          <input type="checkbox" id="agree" class="mt-1 w-4 h-4 accent-amber-500 rounded flex-shrink-0" required />
+          <label for="agree" class="text-gray-600 text-sm leading-relaxed cursor-pointer">Saya setuju untuk dihubungi oleh tim <strong class="text-navy-900">English Master Academy</strong> melalui WhatsApp atau email.</label>
+        </div>
+        <p id="agree-err" class="hidden text-xs text-red-500 -mt-2">Anda harus menyetujui pernyataan di atas.</p>
+
+        <button type="submit" class="btn-cta w-full text-navy-950 font-display font-700 text-base rounded-xl py-4 shadow-xl mt-2 flex items-center justify-center gap-2">
+          🎯 DAFTAR SEKARANG
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer style="background:#040e24;" class="border-t border-white/5 py-10">
+  <div class="max-w-6xl mx-auto px-5 flex flex-col md:flex-row items-center md:items-start justify-between gap-8">
+    <div>
+      <div class="flex items-center gap-2.5 mb-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-navy-950 font-display font-800 text-lg">E</div>
+        <div>
+          <span class="font-display font-700 text-white text-lg leading-none block">English</span>
+          <span class="font-display font-400 text-amber-400 text-xs leading-none tracking-widest uppercase">Master Academy</span>
+        </div>
+      </div>
+      <p class="text-gray-500 text-sm max-w-xs leading-relaxed">Platform kursus Bahasa Inggris terpercaya untuk semua kalangan. Belajar lebih mudah, cepat, dan menyenangkan.</p>
+    </div>
+    <div class="text-center md:text-right">
+      <div class="space-y-2 mb-4">
+        <div class="flex items-center gap-2 text-gray-400 text-sm justify-center md:justify-end"><span>📍</span> Belajar Online & Offline</div>
+        <div class="flex items-center gap-2 text-gray-400 text-sm justify-center md:justify-end"><span>📞</span> WhatsApp: 082282383264</div>
+        <div class="flex items-center gap-2 text-gray-400 text-sm justify-center md:justify-end"><span>📧</span> syakirohkhoirunnisa14@gmail.com</div>
+      </div>
+      <p class="text-gray-600 text-xs">© 2026 English Master Academy. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+    iconOpen.classList.toggle('hidden');
+    iconClose.classList.toggle('hidden');
+  });
+  // Close on nav link click
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    iconOpen.classList.remove('hidden');
+    iconClose.classList.add('hidden');
+  }));
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.scroll-reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form validation & submission → kirim ke WhatsApp
+  document.getElementById('reg-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    let valid = true;
+
+    const fields = [
+      { id: 'nama',  check: v => v.trim().length >= 2 },
+      { id: 'email', check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+      { id: 'wa',    check: v => /^[0-9+\-\s]{8,15}$/.test(v.replace(/\s/g,'')) },
+      { id: 'paket', check: v => v !== '' },
+    ];
+
+    fields.forEach(f => {
+      const el = document.getElementById(f.id);
+      const errEl = el.nextElementSibling;
+      if (!f.check(el.value)) {
+        el.style.borderColor = '#ef4444';
+        errEl.classList.remove('hidden');
+        valid = false;
+      } else {
+        el.style.borderColor = '';
+        errEl.classList.add('hidden');
+      }
+    });
+
+    const agree = document.getElementById('agree');
+    const agreeErr = document.getElementById('agree-err');
+    if (!agree.checked) { agreeErr.classList.remove('hidden'); valid = false; }
+    else { agreeErr.classList.add('hidden'); }
+
+    if (valid) {
+      // Ambil nilai form
+      const nama   = document.getElementById('nama').value.trim();
+      const email  = document.getElementById('email').value.trim();
+      const wa     = document.getElementById('wa').value.trim();
+      const paket  = document.getElementById('paket').options[document.getElementById('paket').selectedIndex].text;
+      const tujuan = document.getElementById('tujuan').value.trim() || '-';
+      const waktu  = new Date().toLocaleString('id-ID', { dateStyle:'full', timeStyle:'short' });
+
+      // Susun pesan WhatsApp
+      const pesan =
+`📋 *PENDAFTARAN BARU*
+English Master Academy
+
+👤 *Nama:* ${nama}
+📧 *Email:* ${email}
+📱 *WhatsApp:* ${wa}
+📦 *Paket:* ${paket}
+🎯 *Tujuan Belajar:* ${tujuan}
+🕐 *Waktu Daftar:* ${waktu}
+
+_Pesan otomatis dari website EnglishMasterAcademy_`;
+
+      // Buka WhatsApp dengan pesan terisi otomatis
+      const nomorWA = '6282282383264';
+      const url = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
+      window.open(url, '_blank');
+
+      // Tampilkan pesan sukses
+      document.getElementById('reg-form').classList.add('hidden');
+      document.getElementById('form-success').classList.remove('hidden');
+    }
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+<!-- ===== FLOAT WHATSAPP BUTTON ===== -->
+<a href="https://wa.me/6282282383264?text=Halo%2C%20saya%20ingin%20mengetahui%20lebih%20lanjut%20tentang%20program%20kursus%20English%20Master%20Academy"
+   target="_blank" rel="noopener"
+   id="wa-float"
+   title="Chat WhatsApp"
+   style="position:fixed;bottom:28px;right:28px;z-index:999;display:flex;align-items:center;gap:10px;background:#25D366;color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:13px;padding:14px 20px 14px 16px;border-radius:50px;box-shadow:0 6px 28px rgba(37,211,102,0.45);text-decoration:none;transition:transform 0.2s,box-shadow 0.2s;">
+  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  <span class="wa-label">Chat WhatsApp</span>
+</a>
+<style>
+  #wa-float:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 36px rgba(37,211,102,0.55); }
+  @keyframes wa-pulse { 0%,100%{box-shadow:0 6px 28px rgba(37,211,102,0.45)} 50%{box-shadow:0 6px 40px rgba(37,211,102,0.75)} }
+  #wa-float { animation: wa-pulse 2.5s ease-in-out infinite; }
+  #wa-float:hover { animation: none; }
+  @media(max-width:480px){ #wa-float span.wa-label{display:none} #wa-float{padding:14px;border-radius:50%} }
+</style>
+
+<script>
+  // Hide label on small screens dynamically
+  const waFloat = document.getElementById('wa-float');
+  function checkWaSize() {
+    const label = waFloat.querySelector('span');
+    if (window.innerWidth <= 480) {
+      if(label) label.style.display = 'none';
+      waFloat.style.borderRadius = '50%';
+      waFloat.style.padding = '14px';
+    } else {
+      if(label) label.style.display = '';
+      waFloat.style.borderRadius = '50px';
+      waFloat.style.padding = '14px 20px 14px 16px';
+    }
+  }
+  window.addEventListener('resize', checkWaSize);
+  checkWaSize();
+</script>
+
+</body>
+</html>
